@@ -12,7 +12,7 @@ namespace EcoBumagaApp
         private readonly User? _userToEdit;
         private readonly bool _isEditMode;
 
-        // Конструктор для создания нового пользователя
+        //конструктор для создания нового пользователя
         public UserEditWindow()
         {
             InitializeComponent();
@@ -21,7 +21,7 @@ namespace EcoBumagaApp
             LoadRoles();
         }
 
-        // Конструктор для редактирования существующего пользователя
+        //конструктор для редактирования существующего пользователя
         public UserEditWindow(User user) : this()
         {
             _userToEdit = user;
@@ -30,8 +30,7 @@ namespace EcoBumagaApp
             LoadUserData();
         }
 
-        // Загружает список ролей в ComboBox
-        // Загрузка ролей
+        //загрузка ролей
         private void LoadRoles()
         {
             try
@@ -49,8 +48,7 @@ namespace EcoBumagaApp
             }
         }
 
-        // Загружает данные редактируемого пользователя в форму
-        // Загрузка данных пользователя
+        //загрузка данных пользователя
         private void LoadUserData()
         {
             if (_userToEdit == null) return;
@@ -80,8 +78,7 @@ namespace EcoBumagaApp
             }
         }
 
-        // Устанавливает выбранную роль в ComboBox по ID
-        // Выбор роли в выпадающем списке
+        //выбор роли в выпадающем списке
         private void SelectRole(int roleId)
         {
             foreach (var item in cbRole.Items)
@@ -94,16 +91,14 @@ namespace EcoBumagaApp
             }
         }
 
-        // Обработчик кнопки "Сохранить"
-        // Сохранение пользователя
+        //обработчик кнопки "Сохранить"
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
             if (!ValidateForm()) return;
             SaveOrUpdateUser();
         }
 
-        // Проверяет корректность заполнения всех обязательных полей
-        // Валидация формы
+        //проверяет корректность заполнения всех обязательных полей
         private bool ValidateForm()
         {
             ClearError();
@@ -136,7 +131,7 @@ namespace EcoBumagaApp
             return true;
         }
 
-        // Показывает ошибку и фокусируется на поле
+        //показывает ошибку и фокусируется на поле
         private bool ShowFieldError(Control control, string message)
         {
             ShowError(message);
@@ -144,8 +139,7 @@ namespace EcoBumagaApp
             return false;
         }
 
-        // Создаёт или обновляет пользователя в базе данных
-        // Сохранение / обновление пользователя
+        //сохранение / обновление пользователя
         private void SaveOrUpdateUser()
         {
             try
@@ -191,8 +185,7 @@ namespace EcoBumagaApp
             }
         }
 
-        // Обновляет свойства существующего пользователя
-        // Обновление данных пользователя
+        //обновляет свойства существующего пользователя
         private void UpdateUserProperties(User user, Role role)
         {
             user.LastName = txtLastName.Text?.Trim();
@@ -207,8 +200,6 @@ namespace EcoBumagaApp
             }
         }
 
-        // Показывает сообщение об успехе и закрывает окно
-        // Успешное завершение
         private void ShowSuccessAndClose()
         {
             MessageBox.Show(
@@ -221,32 +212,27 @@ namespace EcoBumagaApp
             Close();
         }
 
-        // Обработчик кнопки "Отмена"
-        // Отмена и закрытие окна
+        //обработчик кнопки "Отмена"
         private void BtnCancel_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = false;
             Close();
         }
 
-        // Показывает текстовую ошибку под формой
-        // Показ ошибки
+        //показ ошибки
         private void ShowError(string message)
         {
             txtError.Text = message;
             txtError.Visibility = Visibility.Visible;
         }
 
-        // Очищает сообщение об ошибке
-        // Очистка ошибки
+        //очистка ошибки
         private void ClearError()
         {
             txtError.Text = "";
             txtError.Visibility = Visibility.Collapsed;
         }
 
-        // Показывает всплывающее сообщение об ошибке
-        // Показ системной ошибки
         private void ShowErrorMessage(string title, string message)
         {
             MessageBox.Show($"Ошибка: {message}", title, MessageBoxButton.OK, MessageBoxImage.Error);

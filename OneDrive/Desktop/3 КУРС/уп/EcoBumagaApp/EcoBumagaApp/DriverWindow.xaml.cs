@@ -7,7 +7,7 @@ namespace EcoBumagaApp
     {
         private User _currentUser;
 
-        //перевод: конструктор окна водителя-экспедитора
+        //конструктор окна водителя-экспедитора
         public DriverWindow(User user)
         {
             InitializeComponent();
@@ -15,7 +15,7 @@ namespace EcoBumagaApp
             InitializeWindow();
         }
 
-        //перевод: инициализация окна
+        //инициализация окна
         private void InitializeWindow()
         {
             //устанавливаем заголовок с полной должностью и ФИО
@@ -25,13 +25,13 @@ namespace EcoBumagaApp
             txtDriverName.Text = $"{_currentUser.LastName} {_currentUser.FirstName}";
         }
 
-        //перевод: обработчик нажатия кнопки выхода
+        //обработчик нажатия кнопки выхода
         private void BtnLogout_Click(object sender, RoutedEventArgs e)
         {
             LogoutUser();
         }
 
-        //перевод: выход пользователя из системы
+        //выход пользователя из системы
         private void LogoutUser()
         {
             //если водитель подтвердил завершение дня — закрываем окно
@@ -41,7 +41,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: подтверждение завершения рабочего дня
+        //подтверждение завершения рабочего дня
         private bool ConfirmLogout()
         {
             //специфичный текст для водителя — завершить рабочий день
@@ -52,7 +52,7 @@ namespace EcoBumagaApp
                 MessageBoxImage.Question) == MessageBoxResult.Yes;
         }
 
-        //перевод: возврат к окну входа
+        //возврат к окну входа
         private void ReturnToLoginWindow()
         {
             //открываем окно авторизации

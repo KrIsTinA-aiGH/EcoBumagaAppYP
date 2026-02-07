@@ -7,7 +7,7 @@ namespace EcoBumagaApp
     {
         private User _currentUser;
 
-        //перевод: конструктор окна гостя
+        //конструктор окна гостя
         public GuestWindow(User user = null)
         {
             InitializeComponent();
@@ -15,7 +15,7 @@ namespace EcoBumagaApp
             InitializeWindow();
         }
 
-        //перевод: инициализация окна
+        //инициализация окна
         private void InitializeWindow()
         {
             //если пользователь передан — показываем его данные
@@ -32,13 +32,13 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: обработчик нажатия кнопки выхода
+        //обработчик нажатия кнопки выхода
         private void BtnLogout_Click(object sender, RoutedEventArgs e)
         {
             LogoutUser();
         }
 
-        //перевод: выход из гостевого режима
+        //выход из гостевого режима
         private void LogoutUser()
         {
             //если подтверждено — возвращаемся к окну входа
@@ -48,7 +48,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: подтверждение выхода
+        //подтверждение выхода
         private bool ConfirmLogout()
         {
             //показываем стандартный диалог подтверждения
@@ -59,7 +59,7 @@ namespace EcoBumagaApp
                 MessageBoxImage.Question) == MessageBoxResult.Yes;
         }
 
-        //перевод: возврат к окну входа
+        //возврат к окну входа
         private void ReturnToLoginWindow()
         {
             //открываем окно авторизации

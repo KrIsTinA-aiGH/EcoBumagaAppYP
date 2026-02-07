@@ -11,7 +11,7 @@ namespace EcoBumagaApp
     {
         private User _currentUser;
 
-        //перевод: конструктор окна оператора
+        //конструктор окна оператора
         public OperatorWindow(User user)
         {
             InitializeComponent();
@@ -19,7 +19,7 @@ namespace EcoBumagaApp
             InitializeWindow();
         }
 
-        //перевод: инициализация окна
+        //инициализация окна
         private void InitializeWindow()
         {
             //устанавливаем заголовок с ФИО оператора
@@ -30,38 +30,38 @@ namespace EcoBumagaApp
             LoadApplications();
         }
 
-        //перевод: обработчик изменения фильтра статусов
+        //обработчик изменения фильтра статусов
         private void CbFilterStatus_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             //перезагружаем заявки с учётом выбранного фильтра
             LoadApplications();
         }
 
-        //перевод: обработчик добавления заявки
+        //обработчик добавления заявки
         private void BtnAddApplication_Click(object sender, RoutedEventArgs e)
         {
             ShowApplicationEditWindow();
         }
 
-        //перевод: обработчик редактирования заявки
+        //обработчик редактирования заявки
         private void BtnEditApplication_Click(object sender, RoutedEventArgs e)
         {
             EditSelectedApplication();
         }
 
-        //перевод: обработчик удаления заявки
+        //обработчик удаления заявки
         private void BtnDeleteApplication_Click(object sender, RoutedEventArgs e)
         {
             DeleteSelectedApplication();
         }
 
-        //перевод: обработчик выхода
+        //обработчик выхода
         private void BtnLogout_Click(object sender, RoutedEventArgs e)
         {
             LogoutUser();
         }
 
-        //перевод: загрузка статусов
+        //загрузка статусов
         private void LoadStatuses()
         {
             //пробуем загрузить статусы из БД
@@ -80,7 +80,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: заполнение комбо статусами
+        //заполнение комбо статусами
         private void PopulateStatusComboBox(System.Collections.Generic.List<ApplicationStatus> statuses)
         {
             //очищаем комбо
@@ -105,7 +105,7 @@ namespace EcoBumagaApp
             cbFilterStatus.SelectedIndex = 0;
         }
 
-        //перевод: загрузка заявок
+        //загрузка заявок
         private void LoadApplications()
         {
             //пробуем загрузить заявки с связанными данными
@@ -139,7 +139,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: отображение окна редактирования заявки
+        //отображение окна редактирования заявки
         private void ShowApplicationEditWindow(Models.Application application = null)
         {
             //создаём окно для новой или существующей заявки
@@ -153,7 +153,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: редактирование выбранной заявки
+        //редактирование выбранной заявки
         private void EditSelectedApplication()
         {
             //проверяем выбран ли элемент
@@ -170,7 +170,7 @@ namespace EcoBumagaApp
             ShowApplicationEditWindow(selectedApplication);
         }
 
-        //перевод: удаление выбранной заявки
+        //удаление выбранной заявки
         private void DeleteSelectedApplication()
         {
             //проверяем выбран ли элемент
@@ -189,7 +189,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: подтверждение удаления заявки
+        //подтверждение удаления заявки
         private bool ConfirmApplicationDeletion(Models.Application application)
         {
             //формируем сообщение с деталями заявки
@@ -201,7 +201,7 @@ namespace EcoBumagaApp
                 MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
         }
 
-        //перевод: удаление заявки из базы данных
+        //удаление заявки из базы данных
         private void DeleteApplicationFromDatabase(int applicationId)
         {
             //пробуем удалить
@@ -224,12 +224,11 @@ namespace EcoBumagaApp
             }
             catch (System.Exception ex)
             {
-                //показываем ошибку
                 ShowErrorMessage("Ошибка при удалении", ex.Message);
             }
         }
 
-        //перевод: выход пользователя
+        //выход пользователя
         private void LogoutUser()
         {
             //если подтверждено — переходим к логину
@@ -239,15 +238,14 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: подтверждение выхода
         private bool ConfirmLogout()
         {
-            //показываем диалог
+
             return MessageBox.Show("Выйти из системы?", "Подтверждение",
                 MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
         }
 
-        //перевод: возврат к окну входа
+        //возврат к окну входа
         private void ReturnToLoginWindow()
         {
             //открываем логин и закрываем текущее
@@ -256,21 +254,17 @@ namespace EcoBumagaApp
             this.Close();
         }
 
-        //перевод: показ ошибки
         private void ShowErrorMessage(string title, string message)
         {
             MessageBox.Show($"Ошибка: {message}", title,
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
-        //перевод: показ предупреждения
         private void ShowWarningMessage(string message)
         {
             MessageBox.Show(message, "Внимание",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
         }
-
-        //перевод: показ успеха
         private void ShowSuccessMessage(string message)
         {
             MessageBox.Show(message, "Успех",

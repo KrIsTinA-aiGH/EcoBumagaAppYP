@@ -7,7 +7,7 @@ namespace EcoBumagaApp
     {
         private User _currentUser;
 
-        //перевод: конструктор окна директора
+        //конструктор окна директора
         public DirectorWindow(User user)
         {
             InitializeComponent();
@@ -15,7 +15,7 @@ namespace EcoBumagaApp
             InitializeWindow();
         }
 
-        //перевод: инициализация окна
+        //инициализация окна
         private void InitializeWindow()
         {
             //устанавливаем заголовок окна с ФИО директора
@@ -25,13 +25,13 @@ namespace EcoBumagaApp
             txtDirectorName.Text = $"{_currentUser.LastName} {_currentUser.FirstName}";
         }
 
-        //перевод: обработчик нажатия кнопки выхода
+        //обработчик нажатия кнопки выхода
         private void BtnLogout_Click(object sender, RoutedEventArgs e)
         {
             LogoutUser();
         }
 
-        //перевод: выход пользователя из системы
+        //выход пользователя из системы
         private void LogoutUser()
         {
             //если пользователь подтвердил выход — переходим к окну логина
@@ -41,7 +41,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: подтверждение выхода
+        //подтверждение выхода
         private bool ConfirmLogout()
         {
             //показываем диалог подтверждения и возвращаем результат
@@ -52,7 +52,7 @@ namespace EcoBumagaApp
                 MessageBoxImage.Question) == MessageBoxResult.Yes;
         }
 
-        //перевод: возврат к окну входа
+        //возврат к окну входа
         private void ReturnToLoginWindow()
         {
             //открываем окно авторизации

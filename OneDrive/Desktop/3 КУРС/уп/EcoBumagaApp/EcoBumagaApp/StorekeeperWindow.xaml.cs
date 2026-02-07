@@ -7,7 +7,7 @@ namespace EcoBumagaApp
     {
         private readonly User _currentUser;
 
-        // Конструктор окна кладовщика
+        //конструктор окна кладовщика
         public StorekeeperWindow(User user)
         {
             InitializeComponent();
@@ -15,23 +15,20 @@ namespace EcoBumagaApp
             InitializeWindow();          // сразу задаём заголовок и имя сотрудника
         }
 
-        // Устанавливает заголовок окна и отображаемое имя кладовщика
-        // Инициализация окна
+        //устанавливает заголовок окна и отображаемое имя кладовщика
         private void InitializeWindow()
         {
             Title = $"Кладовщик: {_currentUser.FirstName} {_currentUser.LastName}";
             txtStorekeeperName.Text = $"{_currentUser.LastName} {_currentUser.FirstName}";
         }
 
-        // Обработчик нажатия кнопки "Выйти"
-        // Обработка нажатия кнопки выхода
+        //обработчик нажатия кнопки "Выйти"
         private void BtnLogout_Click(object sender, RoutedEventArgs e)
         {
             TryLogout();
         }
 
-        // Выполняет попытку выхода с подтверждением пользователя
-        // Метод выхода пользователя из системы
+        //метод выхода пользователя из системы
         private void TryLogout()
         {
             if (!AskUserToConfirmLogout()) return;
@@ -39,8 +36,8 @@ namespace EcoBumagaApp
             OpenLoginAndCloseThisWindow();
         }
 
-        // Показывает диалог подтверждения завершения смены
-        // Подтверждение выхода пользователя
+
+        //подтверждение выхода пользователя
         private bool AskUserToConfirmLogout()
         {
             var result = MessageBox.Show(
@@ -52,8 +49,7 @@ namespace EcoBumagaApp
             return result == MessageBoxResult.Yes;
         }
 
-        // Открывает окно авторизации и закрывает текущее окно
-        // Возврат к окну авторизации
+        //возврат к окну авторизации
         private void OpenLoginAndCloseThisWindow()
         {
             new LoginWindow().Show();

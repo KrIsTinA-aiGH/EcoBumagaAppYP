@@ -32,11 +32,11 @@ namespace EcoBumagaApp.Data
         //настройка подключения к базе данных
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            //подключаемся к локальной базе PostgreSQL
+ 
             optionsBuilder.UseNpgsql("Host=localhost;Database=ecobumaga_db;Username=kriss;Password=123");
         }
 
-        //перевод: настройка модели базы данных
+        //настройка модели базы данных
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -46,7 +46,7 @@ namespace EcoBumagaApp.Data
             ConfigureRelationships(modelBuilder);
         }
 
-        //перевод: настройка уникальных индексов
+        //настройка уникальных индексов
         private void ConfigureUniqueIndexes(ModelBuilder modelBuilder)
         {
             //уникальность логинов, названий ролей, номеров сотрудников и т.д.
@@ -74,7 +74,7 @@ namespace EcoBumagaApp.Data
             modelBuilder.Entity<PaymentMethod>().HasIndex(pm => pm.MethodName).IsUnique();
         }
 
-        //перевод: настройка связей между сущностями
+        //настройка связей между сущностями
         private void ConfigureRelationships(ModelBuilder modelBuilder)
         {
             //связь один-к-одному: профиль клиента → пользователь

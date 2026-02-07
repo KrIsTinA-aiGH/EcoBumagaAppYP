@@ -6,9 +6,9 @@ namespace EcoBumagaApp
     public partial class ClientWindow : Window
     {
         private User _currentUser;
-        private ClientProfile _clientProfile; //предполагаем, что используется, хотя в коде не видно
+        
 
-        //перевод: конструктор окна клиента
+        //конструктор окна клиента
         public ClientWindow(User user)
         {
             InitializeComponent();
@@ -16,7 +16,7 @@ namespace EcoBumagaApp
             InitializeWindow();
         }
 
-        //перевод: инициализация окна
+        //инициализация окна
         private void InitializeWindow()
         {
             //устанавливаем заголовок и текст с ФИО
@@ -24,13 +24,13 @@ namespace EcoBumagaApp
             txtClientName.Text = $"{_currentUser.LastName} {_currentUser.FirstName}";
         }
 
-        //перевод: обработчик нажатия кнопки выхода
+        //обработчик нажатия кнопки выхода
         private void BtnLogout_Click(object sender, RoutedEventArgs e)
         {
             LogoutUser();
         }
 
-        //перевод: выход пользователя
+        //выход пользователя
         private void LogoutUser()
         {
             //подтверждаем и переходим
@@ -40,7 +40,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: подтверждение выхода
+        //подтверждение выхода
         private bool ConfirmLogout()
         {
             //возвращаем true если да
@@ -48,7 +48,7 @@ namespace EcoBumagaApp
                 MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
         }
 
-        //перевод: возврат к логину
+        //возврат к логину
         private void ReturnToLoginWindow()
         {
             //открываем логин и закрываем текущее

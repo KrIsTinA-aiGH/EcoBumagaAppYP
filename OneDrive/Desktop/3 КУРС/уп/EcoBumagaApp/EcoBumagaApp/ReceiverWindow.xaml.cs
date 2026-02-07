@@ -7,7 +7,7 @@ namespace EcoBumagaApp
     {
         private readonly User _currentUser;
 
-        // Конструктор окна приёмщика
+        //конструктор окна приёмщика
         public ReceiverWindow(User user)
         {
             InitializeComponent();
@@ -15,23 +15,20 @@ namespace EcoBumagaApp
             InitializeWindow();          // сразу настраиваем внешний вид окна
         }
 
-        // Настраивает заголовок окна и отображаемое имя приёмщика
-        // Инициализация окна
+        //настраивает заголовок окна и отображаемое имя приёмщика
         private void InitializeWindow()
         {
             Title = $"Приёмщик: {_currentUser.FirstName} {_currentUser.LastName}";
             txtReceiverName.Text = $"{_currentUser.LastName} {_currentUser.FirstName}";
         }
 
-        // Обработчик нажатия кнопки "Выйти"
-        // Обработка нажатия кнопки выхода
+        //обработка нажатия кнопки выхода
         private void BtnLogout_Click(object sender, RoutedEventArgs e)
         {
             TryLogout();
         }
 
-        // Пытается выйти из системы с подтверждением
-        // Метод выхода пользователя из системы
+        //метод выхода пользователя из системы
         private void TryLogout()
         {
             if (!AskUserToConfirmLogout()) return;
@@ -39,8 +36,6 @@ namespace EcoBumagaApp
             OpenLoginAndCloseThisWindow();
         }
 
-        // Показывает диалоговое окно подтверждения выхода
-        // Подтверждение выхода пользователя
         private bool AskUserToConfirmLogout()
         {
             var result = MessageBox.Show(
@@ -52,8 +47,7 @@ namespace EcoBumagaApp
             return result == MessageBoxResult.Yes;
         }
 
-        // Открывает окно входа и закрывает текущее окно приёмщика
-        // Возврат к окну авторизации
+        //возврат к окну авторизации
         private void OpenLoginAndCloseThisWindow()
         {
             new LoginWindow().Show();

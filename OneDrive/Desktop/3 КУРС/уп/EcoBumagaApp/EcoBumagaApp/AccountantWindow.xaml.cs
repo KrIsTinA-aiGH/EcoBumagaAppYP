@@ -7,7 +7,7 @@ namespace EcoBumagaApp
     {
         private User _currentUser;
 
-        //перевод: конструктор окна бухгалтера
+        //конструктор окна бухгалтера
         public AccountantWindow(User user)
         {
             InitializeComponent();
@@ -15,23 +15,21 @@ namespace EcoBumagaApp
             InitializeWindow();
         }
 
-        //перевод: инициализация окна
+        //инициализация окна
         private void InitializeWindow()
         {
-            //устанавливаем заголовок окна с ФИО бухгалтера
             this.Title = $"Бухгалтер: {_currentUser.FirstName} {_currentUser.LastName}";
 
-            //отображаем ФИО в текстовом поле
+
             txtAccountantName.Text = $"{_currentUser.LastName} {_currentUser.FirstName}";
         }
 
-        //перевод: обработчик нажатия кнопки выхода
+        //обработчик нажатия кнопки выхода
         private void BtnLogout_Click(object sender, RoutedEventArgs e)
         {
             LogoutUser();
         }
 
-        //перевод: выход пользователя из системы
         private void LogoutUser()
         {
             //показываем диалог подтверждения выхода
@@ -48,14 +46,12 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: возврат к окну входа
+        //возврат к окну входа
         private void ReturnToLoginWindow()
         {
-            //создаём и показываем окно логина
             var loginWindow = new LoginWindow();
             loginWindow.Show();
 
-            //закрываем текущее окно бухгалтера
             this.Close();
         }
     }

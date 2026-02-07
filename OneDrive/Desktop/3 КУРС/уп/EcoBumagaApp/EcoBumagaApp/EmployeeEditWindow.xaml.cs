@@ -13,7 +13,7 @@ namespace EcoBumagaApp
         private Employee? _employeeToEdit;
         private bool _isEditMode;
 
-        // Конструктор для добавления нового сотрудника
+        //конструктор для добавления нового сотрудника
         public EmployeeEditWindow()
         {
             InitializeComponent();
@@ -22,7 +22,7 @@ namespace EcoBumagaApp
             LoadData();  // загружаем списки для добавления
         }
 
-        // Конструктор для редактирования существующего сотрудника
+        //конструктор для редактирования существующего сотрудника
         public EmployeeEditWindow(Employee employee) : this()
         {
             _employeeToEdit = employee;
@@ -32,22 +32,21 @@ namespace EcoBumagaApp
             LoadEmployeeData();  // заполняем поля данными сотрудника
         }
 
-        // Загружает списки пользователей и должностей в ComboBox
-        // Загрузка данных для формы
+        //загружает списки пользователей и должностей
         private void LoadData()
         {
             try
             {
                 using var db = new EcoBumagaDbContext();
 
-                // Пользователи: все в режиме редактирования, иначе только не-сотрудники
+                //пользователи: все в режиме редактирования, иначе только не-сотрудники
                 var users = _isEditMode
                     ? db.Users.ToList()
                     : db.Users.Where(u => !db.Employees.Any(e => e.UserId == u.UserId)).ToList();
                 cbUser.ItemsSource = users;
                 if (users.Count > 0) cbUser.SelectedIndex = 0;
 
-                // Должности: все всегда
+                //должности: все всегда
                 var positions = db.EmployeePositions.ToList();
                 cbPosition.ItemsSource = positions;
                 if (positions.Count > 0) cbPosition.SelectedIndex = 0;
@@ -58,8 +57,7 @@ namespace EcoBumagaApp
             }
         }
 
-        // Загружает данные редактируемого сотрудника в поля формы
-        // Загрузка данных сотрудника
+        //загружает данные редактируемого сотрудника в поля формы
         private void LoadEmployeeData()
         {
             if (_employeeToEdit == null) return;
@@ -79,7 +77,7 @@ namespace EcoBumagaApp
                     return;
                 }
 
-                // Заполняем поля
+                //заполняем поля
                 cbUser.SelectedItem = cbUser.Items.Cast<User>().FirstOrDefault(u => u.UserId == employee.UserId);
                 cbPosition.SelectedItem = cbPosition.Items.Cast<EmployeePosition>().FirstOrDefault(p => p.PositionId == employee.PositionId);
                 txtEmployeeNumber.Text = employee.EmployeeNumber;
@@ -92,16 +90,14 @@ namespace EcoBumagaApp
             }
         }
 
-        // Обработчик кнопки "Сохранить"
-        // Сохранение сотрудника
+        //обработчик кнопки "Сохранить"
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
             if (!ValidateForm()) return;
             SaveOrUpdateEmployee();
         }
 
-        // Проверяет корректность заполнения формы
-        // Валидация формы
+        //проверяет корректность заполнения формы
         private bool ValidateForm()
         {
             ClearError();
@@ -131,8 +127,7 @@ namespace EcoBumagaApp
             return true;
         }
 
-        // Создаёт или обновляет сотрудника в базе
-        // Сохранение / обновление сотрудника
+        //сохранение/обновление сотрудника
         private void SaveOrUpdateEmployee()
         {
             try
@@ -177,8 +172,7 @@ namespace EcoBumagaApp
             }
         }
 
-        // Показывает сообщение об успехе и закрывает окно
-        // Успешное завершение
+        //показывает сообщение об успехе и закрывает окно
         private void ShowSuccessAndClose()
         {
             MessageBox.Show(
@@ -191,22 +185,20 @@ namespace EcoBumagaApp
             Close();
         }
 
-        // Обработчик кнопки "Отмена"
-        // Отмена и закрытие окна
+        //обработчик кнопки "Отмена"
         private void BtnCancel_Click(object sender, RoutedEventArgs e)
         {
             CloseWindowWithCancel();
         }
 
-        // Закрывает окно с отменой
-        // Закрытие с отменой
+        //закрытие с отменой
         private void CloseWindowWithCancel()
         {
             DialogResult = false;
             Close();
         }
 
-        // Показывает ошибку и фокусируется на поле
+        //показывает ошибку и фокусируется на поле
         private bool ShowFieldError(Control control, string message)
         {
             txtError.Text = message;
@@ -215,16 +207,13 @@ namespace EcoBumagaApp
             return false;
         }
 
-        // Очищает сообщение об ошибке
-        // Очистка ошибки
+        //очистка ошибки
         private void ClearError()
         {
             txtError.Text = "";
             txtError.Visibility = Visibility.Collapsed;
         }
 
-        // Показывает всплывающее сообщение об ошибке
-        // Показ системной ошибки
         private void ShowErrorMessage(string title, string message)
         {
             MessageBox.Show($"Ошибка: {message}", title, MessageBoxButton.OK, MessageBoxImage.Error);

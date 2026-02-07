@@ -13,7 +13,7 @@ namespace EcoBumagaApp
         private Models.Application _applicationToEdit;
         private bool _isEditMode = false;
 
-        //перевод: конструктор для новой заявки
+        //конструктор для новой заявки
         public ApplicationEditWindow()
         {
             InitializeComponent();
@@ -21,7 +21,7 @@ namespace EcoBumagaApp
             this.Title = "Новая заявка";
         }
 
-        //перевод: конструктор для редактирования заявки
+        //конструктор для редактирования заявки
         public ApplicationEditWindow(Models.Application application) : this()
         {
             _applicationToEdit = application;
@@ -30,7 +30,7 @@ namespace EcoBumagaApp
             LoadApplicationData();
         }
 
-        //перевод: загрузка данных для формы
+        //загрузка данных для формы
         private void LoadData()
         {
             //пробуем загрузить все необходимые списки
@@ -52,7 +52,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: загрузка клиентов
+        //загрузка клиентов
         private void LoadClients(EcoBumagaDbContext dbContext)
         {
             //фильтруем пользователей с ролью клиент
@@ -61,7 +61,7 @@ namespace EcoBumagaApp
             if (clients.Any()) cbClient.SelectedIndex = 0;
         }
 
-        //перевод: загрузка типов источников
+        //загрузка типов источников
         private void LoadSourceTypes(EcoBumagaDbContext dbContext)
         {
             var sourceTypes = dbContext.ApplicationSourceTypes.ToList();
@@ -69,7 +69,7 @@ namespace EcoBumagaApp
             if (sourceTypes.Any()) cbSourceType.SelectedIndex = 0;
         }
 
-        //перевод: загрузка пунктов приема
+        //загрузка пунктов приема
         private void LoadReceptionPoints(EcoBumagaDbContext dbContext)
         {
             var receptionPoints = dbContext.ReceptionPoints.ToList();
@@ -77,7 +77,7 @@ namespace EcoBumagaApp
             if (receptionPoints.Any()) cbReceptionPoint.SelectedIndex = 0;
         }
 
-        //перевод: загрузка единиц измерения
+        //загрузка единиц измерения
         private void LoadMeasurementUnits(EcoBumagaDbContext dbContext)
         {
             var units = dbContext.MeasurementUnits.ToList();
@@ -85,7 +85,7 @@ namespace EcoBumagaApp
             if (units.Any()) cbUnit.SelectedIndex = 0;
         }
 
-        //перевод: загрузка статусов
+        //загрузка статусов
         private void LoadStatuses(EcoBumagaDbContext dbContext)
         {
             var statuses = dbContext.ApplicationStatuses.ToList();
@@ -93,7 +93,7 @@ namespace EcoBumagaApp
             if (statuses.Any()) cbStatus.SelectedIndex = 0;
         }
 
-        //перевод: загрузка данных заявки для редактирования
+        //загрузка данных заявки для редактирования
         private void LoadApplicationData()
         {
             //заполняем поля из существующей заявки
@@ -111,13 +111,13 @@ namespace EcoBumagaApp
             SelectComboItem(cbStatus, s => ((ApplicationStatus)s).StatusId == _applicationToEdit.StatusId);
         }
 
-        //перевод: выбор элемента в комбо по условию
+        //выбор элемента в комбо по условию
         private void SelectComboItem(ComboBox combo, Func<object, bool> predicate)
         {
             combo.SelectedItem = combo.Items.OfType<object>().FirstOrDefault(predicate);
         }
 
-        //перевод: сохранение заявки
+        //сохранение заявки
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
             //очищаем ошибки и валидируем
@@ -149,7 +149,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: валидация формы
+        //валидация формы
         private bool ValidateForm()
         {
             //проверяем обязательные поля
@@ -165,7 +165,7 @@ namespace EcoBumagaApp
             return true;
         }
 
-        //перевод: обновление существующей заявки
+        //обновление существующей заявки
         private void UpdateExistingApplication(EcoBumagaDbContext dbContext)
         {
             //находим и обновляем свойства
@@ -175,7 +175,7 @@ namespace EcoBumagaApp
             UpdateApplicationProperties(application);
         }
 
-        //перевод: создание новой заявки
+        //создание новой заявки
         private void CreateNewApplication(EcoBumagaDbContext dbContext)
         {
             //создаём новый объект и добавляем
@@ -189,7 +189,7 @@ namespace EcoBumagaApp
             dbContext.Applications.Add(newApplication);
         }
 
-        //перевод: обновление свойств заявки
+        //обновление свойств заявки
         private void UpdateApplicationProperties(Models.Application application)
         {
             //обновляем поля из формы
@@ -202,7 +202,7 @@ namespace EcoBumagaApp
             //другие поля если нужно
         }
 
-        //перевод: создание объекта заявки
+        //создание объекта заявки
         private Models.Application CreateApplicationObject(User client, ApplicationSourceType sourceType, ApplicationStatus status, ReceptionPoint receptionPoint, MeasurementUnit unit)
         {
             //создаём новый с текущими данными
@@ -227,41 +227,39 @@ namespace EcoBumagaApp
             return application;
         }
 
-        //перевод: отмена
+        //отмена
         private void BtnCancel_Click(object sender, RoutedEventArgs e)
         {
             CloseWindowWithCancel();
         }
 
-        //перевод: закрытие с успехом
+        //закрытие с успехом
         private void CloseWindowWithSuccess()
         {
             this.DialogResult = true;
             this.Close();
         }
 
-        //перевод: закрытие с отменой
+        //закрытие с отменой
         private void CloseWindowWithCancel()
         {
             this.DialogResult = false;
             this.Close();
         }
 
-        //перевод: показ успеха
         private void ShowSuccessMessage()
         {
             MessageBox.Show(_isEditMode ? "Заявка успешно обновлена" : "Заявка успешно создана",
                 "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        //перевод: показ ошибки
         private void ShowErrorMessage(string title, string message)
         {
             MessageBox.Show($"Ошибка: {message}", title,
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
-        //перевод: показ ошибки в форме
+        //показ ошибки в форме
         private bool ShowError(string message, System.Windows.Controls.Control control = null)
         {
             txtError.Text = message;
@@ -270,7 +268,7 @@ namespace EcoBumagaApp
             return false;
         }
 
-        //перевод: очистка ошибки
+        //очистка ошибки
         private void ClearError()
         {
             txtError.Text = string.Empty;

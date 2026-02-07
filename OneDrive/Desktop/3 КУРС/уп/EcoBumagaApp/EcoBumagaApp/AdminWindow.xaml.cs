@@ -10,7 +10,7 @@ namespace EcoBumagaApp
     {
         private User _currentUser;
 
-        //перевод: конструктор окна администратора
+        //конструктор окна администратора
         public AdminWindow(User user)
         {
             InitializeComponent();
@@ -18,25 +18,22 @@ namespace EcoBumagaApp
             InitializeWindow();
         }
 
-        //перевод: инициализация окна
+        //инициализация окна
         private void InitializeWindow()
         {
-            //устанавливаем заголовок с ФИО администратора
             this.Title = $"Администратор: {_currentUser.FirstName} {_currentUser.LastName}";
 
-            //загружаем все данные
             LoadData();
         }
 
-        //перевод: загрузка всех данных
+        //загрузка всех данных
         private void LoadData()
         {
-            //загружаем пользователей и сотрудников
             LoadUsers();
             LoadEmployees();
         }
 
-        //перевод: загрузка пользователей
+        //загрузка пользователей
         private void LoadUsers()
         {
             //пробуем загрузить пользователей с ролями из БД
@@ -55,25 +52,25 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: добавление нового пользователя
+        //добавление нового пользователя
         private void BtnAddUser_Click(object sender, RoutedEventArgs e)
         {
             ShowUserEditWindow();
         }
 
-        //перевод: редактирование выбранного пользователя
+        //редактирование выбранного пользователя
         private void BtnEditUser_Click(object sender, RoutedEventArgs e)
         {
             EditSelectedUser();
         }
 
-        //перевод: удаление выбранного пользователя
+        //удаление выбранного пользователя
         private void BtnDeleteUser_Click(object sender, RoutedEventArgs e)
         {
             DeleteSelectedUser();
         }
 
-        //перевод: отображение окна редактирования пользователя
+        //отображение окна редактирования пользователя
         private void ShowUserEditWindow(User user = null)
         {
             //создаём окно для нового или существующего пользователя
@@ -87,7 +84,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: редактирование выбранного пользователя
+        //редактирование выбранного пользователя
         private void EditSelectedUser()
         {
             //проверяем выбран ли пользователь
@@ -108,7 +105,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: получение пользователя из базы данных
+        //получение пользователя из базы данных
         private User GetUserFromDatabase(int userId)
         {
             //пробуем получить пользователя с ролью
@@ -127,7 +124,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: удаление выбранного пользователя
+        //удаление выбранного пользователя
         private void DeleteSelectedUser()
         {
             //проверяем выбран ли пользователь
@@ -146,7 +143,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: подтверждение удаления пользователя
+        //подтверждение удаления пользователя
         private bool ConfirmUserDeletion(User user)
         {
             //формируем сообщение с ФИО и логином
@@ -154,12 +151,11 @@ namespace EcoBumagaApp
                           $"{user.LastName} {user.FirstName}?\n" +
                           $"Логин: {user.Login}";
 
-            //возвращаем true если да
             return MessageBox.Show(message, "Подтверждение удаления",
                 MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
         }
 
-        //перевод: удаление пользователя из базы данных
+        //удаление пользователя из базы данных
         private void DeleteUserFromDatabase(int userId)
         {
             try
@@ -176,7 +172,7 @@ namespace EcoBumagaApp
                         return;
                     }
 
-                    // Удаляем связанные записи (в порядке, обратном зависимостям)
+                    //удаляем связанные записи (в порядке, обратном зависимостям)
 
                     // 1. invoices (если пользователь — клиент)
                     var invoices = dbContext.Invoices
@@ -209,7 +205,7 @@ namespace EcoBumagaApp
                         .FirstOrDefault(e => e.UserId == userId);
                     if (employee != null)
                     {
-                        // Если у сотрудника есть зависимости (например batches, trips по employee_id)
+                        //если у сотрудника есть зависимости (например batches, trips по employee_id)
                         var batches = dbContext.Batches
                             .Where(b => b.AcceptedByEmployeeId == employee.EmployeeId)
                             .ToList();
@@ -225,7 +221,7 @@ namespace EcoBumagaApp
                         dbContext.Employees.Remove(employee);
                     }
 
-                    // Теперь можно безопасно удалить пользователя
+                    //теперь можно безопасно удалить пользователя
                     dbContext.Users.Remove(userToDelete);
 
                     dbContext.SaveChanges();
@@ -245,7 +241,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: загрузка сотрудников
+        //загрузка сотрудников
         private void LoadEmployees()
         {
             //пробуем загрузить сотрудников с позициями и пользователями
@@ -267,25 +263,25 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: добавление нового сотрудника
+        //добавление нового сотрудника
         private void BtnAddEmployee_Click(object sender, RoutedEventArgs e)
         {
             ShowEmployeeEditWindow();
         }
 
-        //перевод: редактирование выбранного сотрудника
+        //редактирование выбранного сотрудника
         private void BtnEditEmployee_Click(object sender, RoutedEventArgs e)
         {
             EditSelectedEmployee();
         }
 
-        //перевод: удаление выбранного сотрудника
+        //удаление выбранного сотрудника
         private void BtnDeleteEmployee_Click(object sender, RoutedEventArgs e)
         {
             DeleteSelectedEmployee();
         }
 
-        //перевод: отображение окна редактирования сотрудника
+        //отображение окна редактирования сотрудника
         private void ShowEmployeeEditWindow(Employee employee = null)
         {
             //создаём окно для нового или существующего сотрудника
@@ -299,7 +295,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: редактирование выбранного сотрудника
+        //редактирование выбранного сотрудника
         private void EditSelectedEmployee()
         {
             //проверяем выбран ли сотрудник
@@ -319,7 +315,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: получение сотрудника из базы данных
+        //получение сотрудника из базы данных
         private Employee GetEmployeeFromDatabase(int employeeId)
         {
             //пробуем получить сотрудника с позицией и пользователем
@@ -341,7 +337,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: удаление выбранного сотрудника
+        //удаление выбранного сотрудника
         private void DeleteSelectedEmployee()
         {
             //проверяем выбран ли сотрудник
@@ -360,7 +356,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: подтверждение удаления сотрудника
+        //подтверждение удаления сотрудника
         private bool ConfirmEmployeeDeletion(Employee employee)
         {
             //формируем сообщение с ФИО и табельным номером
@@ -373,7 +369,7 @@ namespace EcoBumagaApp
                 MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
         }
 
-        //перевод: удаление сотрудника из базы данных
+        //удаление сотрудника из базы данных
         private void DeleteEmployeeFromDatabase(int employeeId)
         {
             //пробуем удалить
@@ -399,13 +395,13 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: обработчик нажатия кнопки выхода
+        //обработчик нажатия кнопки выхода
         private void BtnLogout_Click(object sender, RoutedEventArgs e)
         {
             LogoutUser();
         }
 
-        //перевод: выход пользователя из системы
+        //выход пользователя из системы
         private void LogoutUser()
         {
             //подтверждаем и переходим если да
@@ -415,7 +411,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: подтверждение выхода
+        //подтверждение выхода
         private bool ConfirmLogout()
         {
             //возвращаем true если да
@@ -423,30 +419,29 @@ namespace EcoBumagaApp
                 MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
         }
 
-        //перевод: возврат к окну входа
+        //возврат к окну входа
         private void ReturnToLoginWindow()
         {
-            //открываем логин и закрываем текущее
             var loginWindow = new LoginWindow();
             loginWindow.Show();
             this.Close();
         }
 
-        //перевод: отображение сообщения об ошибке
+        //отображение сообщения об ошибке
         private void ShowErrorMessage(string title, string message)
         {
             MessageBox.Show($"Ошибка: {message}", title,
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
-        //перевод: отображение предупреждающего сообщения
+        //отображение предупреждающего сообщения
         private void ShowWarningMessage(string message)
         {
             MessageBox.Show(message, "Внимание",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
-        //перевод: отображение сообщения об успехе
+        //отображение сообщения об успехе
         private void ShowSuccessMessage(string message)
         {
             MessageBox.Show(message, "Успех",

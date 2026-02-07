@@ -8,7 +8,7 @@ namespace EcoBumagaApp
 {
     public partial class LoginWindow : Window
     {
-        //перевод: конструктор окна входа
+        //конструктор окна входа
         public LoginWindow()
         {
             //инициализируем компоненты интерфейса
@@ -18,21 +18,21 @@ namespace EcoBumagaApp
             txtLogin.Focus();
         }
 
-        //перевод: обработчик нажатия кнопки входа
+        //обработчик нажатия кнопки входа
         private void BtnLogin_Click(object sender, RoutedEventArgs e)
         {
             //запускаем процесс аутентификации
             AuthenticateUser();
         }
 
-        //перевод: обработчик нажатия кнопки гостевого входа
+        //обработчик нажатия кнопки гостевого входа
         private void BtnGuest_Click(object sender, RoutedEventArgs e)
         {
             //открываем гостевое окно
             OpenGuestWindow();
         }
 
-        //перевод: аутентификация пользователя
+        //аутентификация пользователя
         private void AuthenticateUser()
         {
             //проверяем введённые данные, если ошибка — выходим
@@ -64,7 +64,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: валидация учетных данных
+        //валидация учетных данных
         private bool ValidateCredentials()
         {
             //получаем логин и пароль из полей
@@ -89,7 +89,7 @@ namespace EcoBumagaApp
             return true;
         }
 
-        //перевод: получение пользователя из базы данных
+        //получение пользователя из базы данных
         private User GetUserFromDatabase()
         {
             //создаём контекст и ищем пользователя по логину с ролью
@@ -101,14 +101,14 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: проверка пароля
+        //проверка пароля
         private bool VerifyPassword(User user)
         {
             //сравниваем хэш пароля с введённым (в реальности использовать хэширование)
             return user.PasswordHash == txtPassword.Password;
         }
 
-        //перевод: открытие окна по роли
+        //открытие окна по роли
         private void OpenRoleWindow(User user)
         {
             //получаем имя роли или "Неизвестно" если null
@@ -135,14 +135,14 @@ namespace EcoBumagaApp
             this.Close();
         }
 
-        //перевод: открытие нового окна
+        //открытие нового окна
         private void OpenWindow(Window window)
         {
             //показываем выбранное окно
             window.Show();
         }
 
-        //перевод: открытие гостевого окна
+        //открытие гостевого окна
         private void OpenGuestWindow()
         {
             //создаём гостевого пользователя и открываем окно
@@ -154,7 +154,7 @@ namespace EcoBumagaApp
             this.Close();
         }
 
-        //перевод: создание гостевого пользователя
+        //создание гостевого пользователя
         private User CreateGuestUser()
         {
             //формируем объект гостя с базовыми данными
@@ -167,7 +167,7 @@ namespace EcoBumagaApp
             };
         }
 
-        //перевод: отображение ошибки
+        //отображение ошибки
         private void ShowError(string message)
         {
             //показываем текст ошибки в интерфейсе

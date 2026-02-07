@@ -8,7 +8,7 @@ namespace EcoBumagaApp
     {
         private User _currentUser;
 
-        //перевод: конструктор окна диспетчера
+        //конструктор окна диспетчера
         public DispatcherWindow(User user)
         {
             InitializeComponent();
@@ -16,7 +16,7 @@ namespace EcoBumagaApp
             InitializeWindow();
         }
 
-        //перевод: инициализация окна
+        //инициализация окна
         private void InitializeWindow()
         {
             //устанавливаем заголовок с ФИО диспетчера
@@ -29,13 +29,13 @@ namespace EcoBumagaApp
             txtVersion.Text = $"Версия 1.0 • {DateTime.Now:dd.MM.yyyy}";
         }
 
-        //перевод: обработчик нажатия кнопки выхода
+        //обработчик нажатия кнопки выхода
         private void BtnLogout_Click(object sender, RoutedEventArgs e)
         {
             LogoutUser();
         }
 
-        //перевод: выход пользователя из системы
+        //выход пользователя из системы
         private void LogoutUser()
         {
             //если подтверждено — переходим к окну входа
@@ -45,7 +45,7 @@ namespace EcoBumagaApp
             }
         }
 
-        //перевод: подтверждение выхода
+        //подтверждение выхода
         private bool ConfirmLogout()
         {
             //показываем диалог и возвращаем true если выбрано "Да"
@@ -56,7 +56,7 @@ namespace EcoBumagaApp
                 MessageBoxImage.Question) == MessageBoxResult.Yes;
         }
 
-        //перевод: возврат к окну входа
+        //возврат к окну входа
         private void ReturnToLoginWindow()
         {
             //открываем окно авторизации
